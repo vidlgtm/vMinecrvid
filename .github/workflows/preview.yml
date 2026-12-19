@@ -1,0 +1,34 @@
+name: CPU preview examples
+# HONEST LABEL: GitHub runners have no GPU. These videos are CPU PREVIEWS rendered by the C++ path of
+# factory/raster.cu with a robot voice (espeak-ng). They are NOT the Colab T4 render and NOT Chatterbox audio.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["factory/**", "examples/**", ".github/workflows/preview.yml"]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg g++
+      - run: pip install numpy soundfile imageio-ffmpeg
+      - run: g++ -O3 -shared -fPIC -x c++ factory/raster.cu -o /tmp/preview.so
+      - run: python factory/check.py --quick
+      - name: Render ten long examples (5 landscape, 5 portrait), 360p, CPU preview
+        run: |
+          mkdir -p out
+          for i in 01 02 03 04 05 06 07 08 09 10; do
+            if [ $((10#$i % 2)) -eq 1 ]; then o=landscape; else o=portrait; fi
+            python factory/render.py --preview examples/long-$i.json --orientation $o --height 360 --fps 12 --out out/cpu-preview-long-$i-$o.mp4
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpu-preview-examples
+          path: out/*.mp4
+          retention-days: 14

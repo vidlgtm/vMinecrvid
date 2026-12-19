@@ -1,0 +1,85 @@
+{
+  "title": "Sunrise Relay",
+  "scenes": [
+    {
+      "world": "Sunspire",
+      "action": "Torch wave",
+      "camera": "Auto",
+      "voice": "af_nicole",
+      "hero": 444,
+      "line": "Light the first beacon, Mara."
+    },
+    {
+      "world": "Sunspire",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "am_eric",
+      "hero": 8888,
+      "line": "Running east. Light the next."
+    },
+    {
+      "world": "Amber Wood",
+      "action": "Dash",
+      "camera": "Auto",
+      "voice": "af_nicole",
+      "hero": 444,
+      "line": "Through the forest. Stay low."
+    },
+    {
+      "world": "Amber Wood",
+      "action": "Sneak",
+      "camera": "Auto",
+      "voice": "am_eric",
+      "hero": 8888,
+      "line": "Bandits camp near the road."
+    },
+    {
+      "world": "Amber Wood",
+      "action": "Crouch strike",
+      "camera": "Auto",
+      "voice": "af_nicole",
+      "hero": 444,
+      "line": "Quiet now. Take them down."
+    },
+    {
+      "world": "Crimson Grove",
+      "action": "Long jump",
+      "camera": "Auto",
+      "voice": "am_eric",
+      "hero": 8888,
+      "line": "Gap ahead! Jump with me!"
+    },
+    {
+      "world": "Crimson Grove",
+      "action": "Stumble recover",
+      "camera": "Auto",
+      "voice": "af_nicole",
+      "hero": 444,
+      "line": "[cough] Almost fell. Keep going!"
+    },
+    {
+      "world": "Emerald Vale",
+      "action": "March",
+      "camera": "Auto",
+      "voice": "am_eric",
+      "hero": 8888,
+      "line": "Last hill. I see the tower."
+    },
+    {
+      "world": "Emerald Vale",
+      "action": "Torch wave",
+      "camera": "Auto",
+      "voice": "af_nicole",
+      "hero": 444,
+      "line": "Final beacon lit. Look!"
+    },
+    {
+      "world": "Sunspire",
+      "action": "Triumphant leap",
+      "camera": "Auto",
+      "voice": "am_eric",
+      "hero": 8888,
+      "line": "Every tower answers. The relay holds."
+    }
+  ]
+}

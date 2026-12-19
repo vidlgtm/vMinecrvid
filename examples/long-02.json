@@ -1,0 +1,85 @@
+{
+  "title": "Frostline Courier",
+  "scenes": [
+    {
+      "world": "Frost Peak",
+      "action": "March",
+      "camera": "Auto",
+      "voice": "af_heart",
+      "hero": 777,
+      "line": "Forty miles to the pass."
+    },
+    {
+      "world": "Frost Peak",
+      "action": "Look around",
+      "camera": "Auto",
+      "voice": "am_echo",
+      "hero": 4020,
+      "line": "Wolves behind us. Four, maybe five."
+    },
+    {
+      "world": "Glacier Run",
+      "action": "Retreat",
+      "camera": "Auto",
+      "voice": "af_heart",
+      "hero": 777,
+      "line": "Slow steps. Do not provoke them."
+    },
+    {
+      "world": "Glacier Run",
+      "action": "Stumble recover",
+      "camera": "Auto",
+      "voice": "am_echo",
+      "hero": 4020,
+      "line": "Ice! Grab my hand!"
+    },
+    {
+      "world": "Glacier Run",
+      "action": "Long jump",
+      "camera": "Auto",
+      "voice": "af_heart",
+      "hero": 777,
+      "line": "Leap the crack. Now, now!"
+    },
+    {
+      "world": "Pine Ridge",
+      "action": "Whirl dash",
+      "camera": "Auto",
+      "voice": "am_echo",
+      "hero": 4020,
+      "line": "[chuckle] They are faster than rumors."
+    },
+    {
+      "world": "Pine Ridge",
+      "action": "Shield bash",
+      "camera": "Auto",
+      "voice": "af_heart",
+      "hero": 777,
+      "line": "Hold the line, courier!"
+    },
+    {
+      "world": "Pine Ridge",
+      "action": "Low sweep",
+      "camera": "Auto",
+      "voice": "am_echo",
+      "hero": 4020,
+      "line": "Down! I'll clear their legs."
+    },
+    {
+      "world": "Frost Peak",
+      "action": "Point ahead",
+      "camera": "Auto",
+      "voice": "af_heart",
+      "hero": 777,
+      "line": "There. The beacon tower."
+    },
+    {
+      "world": "Frost Peak",
+      "action": "Banner wave",
+      "camera": "Auto",
+      "voice": "am_echo",
+      "hero": 4020,
+      "line": "Letters delivered. Winter can wait."
+    }
+  ]
+}

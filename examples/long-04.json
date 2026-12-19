@@ -1,0 +1,85 @@
+{
+  "title": "Desert Cartographer",
+  "scenes": [
+    {
+      "world": "Dune Ruins",
+      "action": "Look around",
+      "camera": "Auto",
+      "voice": "am_michael",
+      "hero": 5150,
+      "line": "My map says the spire's here."
+    },
+    {
+      "world": "Dune Ruins",
+      "action": "Scout",
+      "camera": "Auto",
+      "voice": "af_sarah",
+      "hero": 303,
+      "line": "Maps lie. Sand moves daily."
+    },
+    {
+      "world": "Ivory Dunes",
+      "action": "Warm up",
+      "camera": "Auto",
+      "voice": "am_michael",
+      "hero": 5150,
+      "line": "[chuckle] Then I'll draw a new one."
+    },
+    {
+      "world": "Ivory Dunes",
+      "action": "Sneak",
+      "camera": "Auto",
+      "voice": "af_sarah",
+      "hero": 303,
+      "line": "Quiet. Something moves under us."
+    },
+    {
+      "world": "Salt Flats",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "am_michael",
+      "hero": 5150,
+      "line": "Scorpion! Biggest I ever saw!"
+    },
+    {
+      "world": "Salt Flats",
+      "action": "Crouch strike",
+      "camera": "Auto",
+      "voice": "af_sarah",
+      "hero": 303,
+      "line": "Got its tail. Keep running!"
+    },
+    {
+      "world": "Copper Canyon",
+      "action": "Vault",
+      "camera": "Auto",
+      "voice": "am_michael",
+      "hero": 5150,
+      "line": "Over the rocks, then left."
+    },
+    {
+      "world": "Copper Canyon",
+      "action": "Spin strike",
+      "camera": "Auto",
+      "voice": "af_sarah",
+      "hero": 303,
+      "line": "No more chasing us today."
+    },
+    {
+      "world": "Dune Ruins",
+      "action": "Beckon",
+      "camera": "Auto",
+      "voice": "am_michael",
+      "hero": 5150,
+      "line": "Look. The spire, finally!"
+    },
+    {
+      "world": "Dune Ruins",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "af_sarah",
+      "hero": 303,
+      "line": "Now put it on the map."
+    }
+  ]
+}

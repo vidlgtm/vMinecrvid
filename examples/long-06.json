@@ -1,0 +1,85 @@
+{
+  "title": "The Crystal Lock",
+  "scenes": [
+    {
+      "world": "Crystal Isles",
+      "action": "Scout",
+      "camera": "Auto",
+      "voice": "af_jessica",
+      "hero": 1999,
+      "line": "The lock is made of crystal."
+    },
+    {
+      "world": "Crystal Isles",
+      "action": "Signal",
+      "camera": "Auto",
+      "voice": "am_onyx",
+      "hero": 610,
+      "line": "Three tones open it. Listen."
+    },
+    {
+      "world": "Violet Marsh",
+      "action": "Slow walk",
+      "camera": "Auto",
+      "voice": "af_jessica",
+      "hero": 1999,
+      "line": "Marsh lights lead the way."
+    },
+    {
+      "world": "Violet Marsh",
+      "action": "Look around",
+      "camera": "Auto",
+      "voice": "am_onyx",
+      "hero": 610,
+      "line": "Careful. That is no lantern."
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Parry stance",
+      "camera": "Auto",
+      "voice": "af_jessica",
+      "hero": 1999,
+      "line": "Bog creature! Guard your left!"
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Leap slash",
+      "camera": "Auto",
+      "voice": "am_onyx",
+      "hero": 610,
+      "line": "[cough] Spores! Cut and move!"
+    },
+    {
+      "world": "Crystal Isles",
+      "action": "Thunder slam",
+      "camera": "Auto",
+      "voice": "af_jessica",
+      "hero": 1999,
+      "line": "Break the shell. Now!"
+    },
+    {
+      "world": "Crystal Isles",
+      "action": "Cross guard",
+      "camera": "Auto",
+      "voice": "am_onyx",
+      "hero": 610,
+      "line": "Holding. Play the tones!"
+    },
+    {
+      "world": "Crystal Isles",
+      "action": "Torch wave",
+      "camera": "Auto",
+      "voice": "af_jessica",
+      "hero": 1999,
+      "line": "One, two, three. Open!"
+    },
+    {
+      "world": "Aurora Fields",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "am_onyx",
+      "hero": 610,
+      "line": "Behind the lock, endless light."
+    }
+  ]
+}

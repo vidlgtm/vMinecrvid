@@ -1,45 +1,85 @@
 {
-  "title": "The Lost Citadel",
+  "title": "The Ember Gate",
   "scenes": [
     {
-      "world": "Emerald Vale",
-      "action": "Sword rush",
-      "camera": "Tracking",
+      "world": "Ember Rift",
+      "action": "Scout",
+      "camera": "Auto",
       "voice": "am_fenrir",
-      "hero": 12,
-      "line": "The lost citadel. We finally found it!"
-    },
-    {
-      "world": "Frost Peak",
-      "action": "Vault",
-      "camera": "Low angle",
-      "voice": "am_fenrir",
-      "hero": 12,
-      "line": "The northern path is sealed!"
+      "hero": 41,
+      "line": "The gate glows. Stay close."
     },
     {
       "world": "Ember Rift",
-      "action": "Spin strike",
-      "camera": "Orbit",
-      "voice": "am_fenrir",
-      "hero": 12,
-      "line": "Wait! That fire hides a passage."
+      "action": "Sneak",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "I hear something breathing below."
     },
     {
-      "world": "Dune Ruins",
+      "world": "Basalt Gorge",
+      "action": "Signal",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "Torches out. We cross now."
+    },
+    {
+      "world": "Basalt Gorge",
+      "action": "Dash",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "Run! The ground is cracking!"
+    },
+    {
+      "world": "Basalt Gorge",
       "action": "Power leap",
-      "camera": "Wide",
+      "camera": "Auto",
       "voice": "am_fenrir",
-      "hero": 12,
-      "line": "Jump before the bridge collapses!"
+      "hero": 41,
+      "line": "Jump! I will catch you!"
     },
     {
-      "world": "Cherry Heights",
-      "action": "Scout",
-      "camera": "Close up",
+      "world": "Ash Plains",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "[cough] Smoke everywhere. Keep moving!"
+    },
+    {
+      "world": "Ash Plains",
+      "action": "Overhead chop",
+      "camera": "Auto",
       "voice": "am_fenrir",
-      "hero": 12,
-      "line": "[chuckle] Welcome to the secret garden."
+      "hero": 41,
+      "line": "Back, beast! This road's ours!"
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Spear thrust",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "Left flank open! Strike now!"
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "It falls. The gate opens."
+    },
+    {
+      "world": "Sunspire",
+      "action": "Torch wave",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "[laugh] Daylight. We made it!"
     }
   ]
 }

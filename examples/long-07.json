@@ -1,0 +1,85 @@
+{
+  "title": "Storm Keep Siege",
+  "scenes": [
+    {
+      "world": "Storm Keep",
+      "action": "Guard walk",
+      "camera": "Auto",
+      "voice": "am_adam",
+      "hero": 7070,
+      "line": "Clouds are gathering. Manned walls!"
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Banner wave",
+      "camera": "Auto",
+      "voice": "af_alloy",
+      "hero": 123,
+      "line": "Raise the banner. They'll see."
+    },
+    {
+      "world": "Thunder Mesa",
+      "action": "March",
+      "camera": "Auto",
+      "voice": "am_adam",
+      "hero": 7070,
+      "line": "Archers ready on my mark."
+    },
+    {
+      "world": "Thunder Mesa",
+      "action": "Charge",
+      "camera": "Auto",
+      "voice": "af_alloy",
+      "hero": 123,
+      "line": "Fire! Then forward!"
+    },
+    {
+      "world": "Thunder Mesa",
+      "action": "Shield bash",
+      "camera": "Auto",
+      "voice": "am_adam",
+      "hero": 7070,
+      "line": "Hold the bridge!"
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Whirl dash",
+      "camera": "Auto",
+      "voice": "af_alloy",
+      "hero": 123,
+      "line": "Lightning struck their ram!"
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Sword rush",
+      "camera": "Auto",
+      "voice": "am_adam",
+      "hero": 7070,
+      "line": "[laugh] The storm fights with us!"
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Hammer smash",
+      "camera": "Auto",
+      "voice": "af_alloy",
+      "hero": 123,
+      "line": "Gate is safe. Press on."
+    },
+    {
+      "world": "Aurora Fields",
+      "action": "Retreat",
+      "camera": "Auto",
+      "voice": "am_adam",
+      "hero": 7070,
+      "line": "They're running. Let them go."
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "af_alloy",
+      "hero": 123,
+      "line": "Dawn comes. We still stand."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "The Mushroom Market",
+  "scenes": [
+    {
+      "world": "Mushroom Dell",
+      "action": "Beckon",
+      "camera": "Auto",
+      "voice": "af_sky",
+      "hero": 3141,
+      "line": "Fresh spores! Best prices anywhere!"
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Look around",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 2718,
+      "line": "Cheap? Smells like a trick."
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Warm up",
+      "camera": "Auto",
+      "voice": "af_sky",
+      "hero": 3141,
+      "line": "[chuckle] Taste one. Trust me."
+    },
+    {
+      "world": "Lantern Fen",
+      "action": "Duck and weave",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 2718,
+      "line": "Thief! He took my satchel!"
+    },
+    {
+      "world": "Lantern Fen",
+      "action": "Hop skip",
+      "camera": "Auto",
+      "voice": "af_sky",
+      "hero": 3141,
+      "line": "Stop him! Over the stalls!"
+    },
+    {
+      "world": "Lantern Fen",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 2718,
+      "line": "Faster! He's turning left!"
+    },
+    {
+      "world": "Maple Hollow",
+      "action": "Kick",
+      "camera": "Auto",
+      "voice": "af_sky",
+      "hero": 3141,
+      "line": "Cart down! Ha, nowhere to run."
+    },
+    {
+      "world": "Maple Hollow",
+      "action": "Low sweep",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 2718,
+      "line": "Got the satchel. Bring him."
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Point ahead",
+      "camera": "Auto",
+      "voice": "af_sky",
+      "hero": 3141,
+      "line": "[laugh] Free spores for everyone!"
+    },
+    {
+      "world": "Mushroom Dell",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 2718,
+      "line": "Never again. I mean it."
+    }
+  ]
+}

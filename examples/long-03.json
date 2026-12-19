@@ -1,0 +1,85 @@
+{
+  "title": "Tide of Lanterns",
+  "scenes": [
+    {
+      "world": "Moon Harbor",
+      "action": "Slow walk",
+      "camera": "Auto",
+      "voice": "af_bella",
+      "hero": 262,
+      "line": "The harbor lanterns are gone."
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Point ahead",
+      "camera": "Auto",
+      "voice": "am_liam",
+      "hero": 9001,
+      "line": "Someone sailed off with them."
+    },
+    {
+      "world": "Pearl Bay",
+      "action": "Scout",
+      "camera": "Auto",
+      "voice": "af_bella",
+      "hero": 262,
+      "line": "Fresh footprints. Heading to the pier."
+    },
+    {
+      "world": "Pearl Bay",
+      "action": "Duck and weave",
+      "camera": "Auto",
+      "voice": "am_liam",
+      "hero": 9001,
+      "line": "Crossbow bolts! Take cover!"
+    },
+    {
+      "world": "Coral Shallows",
+      "action": "Hop skip",
+      "camera": "Auto",
+      "voice": "af_bella",
+      "hero": 262,
+      "line": "Stones are slippery. Stay light."
+    },
+    {
+      "world": "Coral Shallows",
+      "action": "Sidestep slash",
+      "camera": "Auto",
+      "voice": "am_liam",
+      "hero": 9001,
+      "line": "[laugh] Missed me, pirate!"
+    },
+    {
+      "world": "Rust Harbor",
+      "action": "Charge",
+      "camera": "Auto",
+      "voice": "af_bella",
+      "hero": 262,
+      "line": "Their ship is right there!"
+    },
+    {
+      "world": "Rust Harbor",
+      "action": "Kick",
+      "camera": "Auto",
+      "voice": "am_liam",
+      "hero": 9001,
+      "line": "Door's jammed. Let me help."
+    },
+    {
+      "world": "Rust Harbor",
+      "action": "Hammer smash",
+      "camera": "Auto",
+      "voice": "af_bella",
+      "hero": 262,
+      "line": "Chain broken. Lanterns are free!"
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Triumphant leap",
+      "camera": "Auto",
+      "voice": "am_liam",
+      "hero": 9001,
+      "line": "The whole bay is shining again."
+    }
+  ]
+}

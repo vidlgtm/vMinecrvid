@@ -1,7 +1,13 @@
 from math import sin, cos, pi, sqrt
 import numpy as np, random
 from functools import lru_cache
-from catalog import worlds, actions, cameras
+from catalog import worlds, actions, cameras, CAMERAS, ACTION_CTX
+from motions import MOTIONS
+from appearance import template, decorate
+import props as propmod
+import creatures as cr
+from contract import resolve_cameras
+from colorsys import rgb_to_hsv, hsv_to_rgb
 
 # sky, atmospheric haze, sun, grass, foliage, accent, path, masonry, roof
 palettes = [
@@ -16,6 +22,21 @@ palettes = [
     "263247 a0b4bd e1eaff 486851 193b3c 7f9870 777368 525563 28314a",
     "2aabc9 fff4bb fffab6 eac14c 449384 ffc950 eca262 f8d6a4 328b99",
 ]
+
+
+def palette_for(i):
+    """Worlds 0-9 keep their hand-set palettes; 10-29 rotate the hue of a base palette."""
+    if i < 10:
+        return palettes[i]
+    rot = (0.17 + 0.11 * (i - 10)) % 1.0
+    gain = 0.82 + 0.05 * ((i * 7) % 6)
+    out = []
+    for c in palettes[i % 10].split():
+        r, g, b = [int(c[k : k + 2], 16) / 255 for k in (0, 2, 4)]
+        h, sat, v = rgb_to_hsv(r, g, b)
+        r, g, b = hsv_to_rgb((h + rot) % 1.0, min(1, sat * 1.05), min(1, v * gain + 0.04))
+        out.append("%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)))
+    return " ".join(out)
 
 
 @lru_cache(None)
@@ -36,6 +57,7 @@ def roll(a):
 
 
 I = np.eye(3)
+HERO_H = 2.2  # nominal standing hero height (census re-measures it)
 
 
 class Stage:
@@ -43,10 +65,13 @@ class Stage:
         self.s = s
         self.i = i = worlds.index(s["world"])
         self.a = actions.index(s["action"])
-        self.cam = cameras.index(s["camera"])
+        self.cam = cameras.index(resolve_cameras([s])[0]["camera"])
         self.list = []
         self.r = r = random.Random(i + 333)
-        sky, fog, sun, g, l, h, path, stone, roof = map(color, palettes[i].split())
+        sky, fog, sun, g, l, h, path, stone, roof = map(color, palette_for(i).split())
+        i0, i = i, i % 10  # i0 = world number (0-29), i = structural style (0-9)
+        self.lv, self.occ = {}, set()
+        self.cr_key = None
         self.sky = [sky, fog, sun]
         B = self.box
         # Sky layers and mountain ridges
@@ -62,7 +87,7 @@ class Stage:
                     0,
                 )
         for x in range(-46, 39, 2):
-            y = 2.7 + 1.7 * sin(x * 0.46 + i) + r.random() * 2
+            y = 2.7 + 1.7 * sin(x * 0.46 + i0) + r.random() * 2
             for j in range(3):
                 B(
                     (x, y * 0.5 - j * 2, -30 + j * 3),
@@ -71,16 +96,17 @@ class Stage:
                     0.23,
                 )
         # Clear runway |x|<2.5 for all shots
-        for z in range(-24, 8):
-            for x in range(-19, 14):
-                if abs(x) > 2 and z > -11:
+        for z in range(-24, 15):
+            for x in range(-23, 19):
+                if abs(x) > 5 and z > -11:  # flat meadow |x|<=5 for creatures
                     level = max(
-                        0, int((abs(x) - 2) * 0.37 + 0.55 * sin(z * 0.8 + x * 0.3))
+                        0, int((abs(x) - 5) * 0.37 + 0.55 * sin(z * 0.8 + x * 0.3))
                     )
                 else:
                     level = 0
                 if z < -11:
                     level = max(0, int((-z - 11) * 0.145))
+                self.lv[(x, z)] = level
                 top = (
                     path if abs(x - 0.56 * sin(z * 0.75)) < r.uniform(0.72, 1.67) else g
                 )
@@ -92,12 +118,13 @@ class Stage:
                     0.39,
                 )
                 if (
-                    abs(x) >= 4
+                    abs(x) >= 6
                     and z > -10
                     and r.random() < 0.115
                     and not (x > 0 and z > 0)
                 ):
                     ht = r.randint(2, 4)
+                    self.occ.add((x, z))
                     if i in (2, 7, 8):
                         for j in range(3):
                             B(
@@ -180,6 +207,20 @@ class Stage:
         for x in range(-4, 11) if i in (0, 5, 8) else []:
             if x not in (-4, -3):
                 B((x, 1.19, -20), (1, 2.38 + x % 2 * 0.44, 1), stone, 0.32)
+        pr = random.Random(i0 * 91 + 7)
+        spots = [(x, z) for x in list(range(-21, -8)) + list(range(9, 17)) for z in range(-9, 13)]
+        pr.shuffle(spots)
+        placed = []
+        for x, z in spots:
+            if len(placed) >= 12:
+                break
+            if any(abs(x - a) < 5 and abs(z - b) < 5 for a, b in placed) or any(
+                abs(x - a) <= 2 and abs(z - b) <= 2 for a, b in self.occ
+            ):
+                continue
+            kind, var = pr.choice(propmod.prop_kinds), pr.choice(propmod.prop_variants)
+            propmod.build(B, kind, var, x, self.lv.get((x, z), 0), z, (stone, color("7a5a3a"), roof, h))
+            placed.append((x, z))
         self.base = np.array(self.list, dtype="f")
         self.spark = [
             (r.uniform(-4, 3), r.random() * 3.3, r.uniform(-7, 0.7)) for _ in range(80)
@@ -196,105 +237,81 @@ class Stage:
         u = t / duration
         a = self.a
         hero = self.s["hero"]
+        tp = template(hero)
+        mo = MOTIONS.get(actions[a])
+        speed = self.speed
+        z = self.hero_z(t, duration)
         phase = t * 10 + 0.85
-        walk = sin(phase)
-        speed = [2, 2, 0, 1.9, 0, 0, 2.35, 0, 0, 2.5][a]
-        z = speed * (t - duration) * min(1, 3.2 / (duration * max(0.01, speed)))
         jump = 0
         turn = 0
         attack = 0.23 * sin(t * 5)
         lift = 0.65
-        q = (t + 0.05) % 1.55
-        leap = max(0, 1 - ((q - 0.63) / 0.51) ** 2)
-        if not speed:
-            walk = 0.14 * sin(t * 5)
-        if a in (1, 3, 5):
-            jump = leap * (0.79 if a == 1 else 1.26)
-            turn = leap * 0.55
-            lift += leap * 1.3
-        if a == 2:
-            turn = 2 * pi * (u * 2 - sin(4 * pi * u) / (4 * pi))
-            attack = sin(t * 7)
-            lift = 1.24
-        if a == 4:
-            turn = 0.67 * sin(t * 3)
-            lift = 0.2
-        if a == 5:
-            lift = 2.7 * leap + 0.25
-        if a == 6:
-            turn = 0.46 * cos(t * 5)
-            lift = 0.1
-        if a == 7:
-            lift = 1.3 + 0.35 * cos(t * 7)
-            attack = -0.65
-        if a == 8:
-            lift = 2.38 + 0.21 * sin(t * 9)
+        big = a in (5, 8)
+        if mo is None:
+            walk = sin(phase)
+            q = (t + 0.05) % 1.55
+            leap = max(0, 1 - ((q - 0.63) / 0.51) ** 2)
+            stride = 1.0
+            if not speed:
+                walk = 0.14 * sin(t * 5)
+            if a in (1, 3, 5):
+                jump = leap * (0.79 if a == 1 else 1.26)
+                turn = leap * 0.55
+                lift += leap * 1.3
+            if a == 2:
+                turn = 2 * pi * (u * 2 - sin(4 * pi * u) / (4 * pi))
+                attack = sin(t * 7)
+                lift = 1.24
+            if a == 4:
+                turn = 0.67 * sin(t * 3)
+                lift = 0.2
+            if a == 5:
+                lift = 2.7 * leap + 0.25
+            if a == 6:
+                turn = 0.46 * cos(t * 5)
+                lift = 0.1
+            if a == 7:
+                lift = 1.3 + 0.35 * cos(t * 7)
+                attack = -0.65
+            if a == 8:
+                lift = 2.38 + 0.21 * sin(t * 9)
+            if a == 0:  # Sword rush: weapon forward, hard cuts
+                lift = 0.95
+                attack = 0.45 * sin(t * 6)
+            if a == 9:  # Sprint: longer stride, faster cadence, arm tucked
+                stride = 1.35
+                walk = sin(phase * 1.35)
+                lift = 0.2
+                attack = 0.05 * sin(t * 4)
+        else:  # parametric motions (motions.py)
+            stride = mo["stride"]
+            walk = sin(phase * mo["cad"]) if speed else 0.14 * sin(t * 5)
+            q = (t * mo["jf"] + 0.05) % 1.55
+            leap = max(0, 1 - ((q - 0.63) / 0.51) ** 2)
+            jump = leap * mo["jh"]
+            turn = mo["ta"] * sin(t * mo["tf"]) + (leap * 0.55 if mo["jh"] else 0)
+            turn += mo["spin"] * pi * (u * 2 - sin(4 * pi * u) / (4 * pi))
+            lift = min(2.8, max(0.05, mo["lift0"] + mo["la"] * sin(t * mo["lf"]) + leap * mo["ll"]))
+            attack = mo["a0"] + mo["aa"] * sin(t * mo["af"])
+            big = mo["big"]
         R = yaw(turn - 0.19 + 0.09 * walk)
-        ang = 0.65 * walk
+        ang = 0.65 * walk * stride
         foot = 0.74 * cos(ang) + 0.18 * abs(sin(ang))
         root = np.array([0, foot + jump, z])
-        # Small grounded woodland companions outside the central path.
-        if self.i in (0, 1, 4, 6):
-            fox = self.i in (0, 6)
-            x = 1.48 if fox else -1.52
-            b = -6.4 + 1.9 * u
-            fur = "eb6726" if fox else "e8e5e1"
-            B((x, 0.31, b), (0.31, 0.28, 0.61), fur, 0.27)
-            B((x, 0.51, b + 0.24), (0.39, 0.34, 0.35), fur, 0.24)
-            for side in (-1, 1):
-                B(
-                    (x + side * 0.13, 0.71, b + 0.19),
-                    (0.09, 0.14 if fox else 0.34, 0.1),
-                    fur,
-                )
-                B((x + side * 0.11, 0.53, b + 0.42), (0.049, 0.049, 0.029), "171523")
-                for k in (-1, 1):
-                    up = max(0, sin(t * 11) * k * side) * 0.08
-                    B(
-                        (
-                            x + side * 0.092,
-                            0.104 + up,
-                            b + 0.213 * k + 0.054 * cos(t * 11) * k * side,
-                        ),
-                        (0.09, 0.208, 0.09),
-                        "392e29" if fox else fur,
-                    )
-            B((x, 0.43, b + 0.44), (0.23, 0.12, 0.1), "fff1d6")
-            B((x, 0.46, b + 0.51), (0.079, 0.047, 0.054), "27212a")
-            B(
-                (x, 0.41, b - 0.38),
-                (0.16, 0.16, 0.36 if fox else 0.16),
-                fur,
-                0.11,
-                pitch(0.41),
-            )
         first_body = len(self.list)
-        skin = color(["e7a06c", "ab6443", "ffd09a", "cc8059", "fbb882"][hero % 5])
+        k = hero // 200  # colour set; geometry comes from the template (hero % 200)
+        skin = color(["e7a06c", "ab6443", "ffd09a", "cc8059", "fbb882"][k % 5])
         hair = color(
-            ["46271d", "221c2b", "d79a50", "3a2020", "5c3021", "ded2bd", "16243a"][
-                hero // 3 % 7
-            ]
+            ["46271d", "221c2b", "d79a50", "3a2020", "5c3021", "ded2bd", "16243a"][k // 5 % 7]
         )
         cloth = color(
-            [
-                "247579",
-                "693e96",
-                "2673ab",
-                "cd6830",
-                "254e68",
-                "6e3238",
-                "46554d",
-                "a94432",
-                "35558b",
-                "434552",
-                "50643f",
-                "224754",
-            ][hero % 12]
+            ["247579", "693e96", "2673ab", "cd6830", "254e68", "6e3238",
+             "46554d", "a94432", "35558b", "434552", "50643f", "224754"][(k * 5 + k // 12) % 12]
         )
-        trim = color(["ffb638", "6cffff", "e8ebff", "ff6544", "c2fe60"][hero // 4 % 5])
+        trim = color(["ffb638", "6cffff", "e8ebff", "ff6544", "c2fe60"][k // 4 % 5])
         dark = "202033"
         steel = "758899"
-        scarf = ["e33122", "e4b022", "563abb", "197cad", "28946a"][hero // 13 % 5]
+        scarf = ["e33122", "e4b022", "563abb", "197cad", "28946a"][k // 3 % 5]
 
         def part(x, y, b, w, h, d, c, S=I, P=root, T=R, tex=0.13):
             B(P + T @ np.array([x, y, b]), (w, h, d), c, tex, T @ S)
@@ -341,7 +358,7 @@ class Stage:
                 weapon(-0.19, 0.115, 0.096, 0.115, trim)
                 weapon(0.279, 0.406, 0.09, 0.109, "d89323")
                 weapon(0.213, 0.125, 0.126, 0.13, trim)
-                if a in (5, 8):
+                if big:
                     weapon(0.56, 0.114, 0.5, 0.11, "603925")
                     weapon(0.82, 0.43, 0.39, 0.37, trim)
                     weapon(0.82, 0.45, 0.14, 0.39, "fff298")
@@ -379,11 +396,7 @@ class Stage:
             head(0.168 * s, 0.028, 0.327, 0.16, 0.035, 0.034, hair * 0.68)
         head(0, -0.212, 0.308, 0.136, 0.018 + 0.073 * mouth, 0.028, "612e29")
         head(0, -0.131, 0.316, 0.076, 0.048, 0.055, skin * 0.9)
-        if hero % 3 == 1:
-            head(0, 0.176, 0, 0.726, 0.093, 0.736, trim)
-        if hero % 3 == 2:
-            head(0, 0.33, 0, 0.74, 0.166, 0.74, steel)
-            head(0, 0.233, 0.36, 0.754, 0.072, 0.069, trim)
+        decorate(tp, part, head, cloth, trim, steel, hair, scarf, sin(t * 3))
         # Test oriented box extrema along world axes. Reject penetration before the frame reaches the encoder.
         body = np.array(self.list[first_body:])
         radius = np.abs(body[:, 3:12].reshape(-1, 3, 3)).sum(axis=1)
@@ -398,38 +411,77 @@ class Stage:
             B(
                 (x + 0.22 * sin(t + j), (y + t * 0.36) % 3.4, z + b),
                 (size, size, size),
-                "fff89c" if self.i not in (1, 4) else "fffaff",
+                "fff89c" if self.i % 10 not in (1, 4) else "fffaff",
                 -1,
             )
-        # camera follows hero, independent of face orientation
-        c = self.cam
-        theta = [
-            0.36 + 0.09 * sin(2 * t),
-            0.96 * sin(u * pi * 1.5 - 0.6),
-            0.46,
-            -0.12 + 0.3 * sin(t * 2),
-            0.58 - 0.41 * u,
-        ][c]
-        dist = [3.42, 3.9, 3.48, 2.18, 5.1][c] + 0.11 * cos(t * 3.4)
-        dist *= 1.19 if portrait else 1
-        center = np.array(
-            [
-                -0.13 if not portrait else -0.05,
-                [1.07, 1.04, 0.94, 1.43, 1.19][c] + jump * 0.75,
-                z,
-            ]
-        )
-        eye = center + np.array(
-            [
-                sin(theta) * dist,
-                [-0.20, 0.7, -0.36, 0.17, 1.16][c] + 0.08 * sin(3 * t),
-                cos(theta) * dist,
-            ]
-        )
+        self.last = dict(hero=body, creatures=self.creatures(t, duration, B), jump=jump, z=z, lift=lift)
+        cam = self.camera(t, u, jump, z, lift, w_portrait=portrait)
+        return cam, np.vstack([self.base, np.array(self.list, dtype="f")])
+
+    # ------------------------------------------------------------ helpers
+    @property
+    def speed(self):
+        mo = MOTIONS.get(actions[self.a])
+        return mo["v"] if mo else [2, 2, 0, 1.9, 0, 0, 2.35, 0, 0, 2.5][self.a]
+
+    def hero_z(self, t, duration):
+        sp = self.speed
+        return sp * (t - duration) * min(1, 3.2 / (duration * max(0.01, abs(sp))))
+
+    def creatures(self, t, duration, B):
+        key = (round(duration, 4), self.a, self.s["hero"])
+        if self.cr_key != key:
+            ctx = ACTION_CTX[actions[self.a]]
+            rng = random.Random(self.i * 1009 + self.a * 17 + self.s["hero"])
+            hp = lambda tt: (0.0, self.hero_z(tt, duration))
+            self.tracks = []
+            for n, kind, side in cr.choose(self.i, ctx, self.s["hero"]):
+                self.tracks.append(cr.Track(cr.SPECIES[n], kind, side, rng, hp, duration, tuple(self.tracks)))
+            self.cr_key = key
+        info = []
+        for tr in self.tracks:
+            x, zz, h, ph, sp, look, graze, att, hop = tr.at(t)
+            parts, feet = cr.build(tr.spec, (x, zz), h, ph, sp, t, look, graze, att, hop)
+            lo, hi = cr.part_aabb(parts)
+            dy = -lo[:, 1].min() + (hop if tr.spec["plan"] == "blob" else 0.0)
+            if tr.spec["plan"] == "hopper":
+                dy = -(lo[:, 1].min() - hop)
+            for c, size, col, tex, R in parts:
+                B((c[0], c[1] + dy, c[2]), size, col, tex, R)
+            lo[:, 1] += dy
+            hi[:, 1] += dy
+            info.append(dict(name=tr.name, kind=tr.kind, lo=lo, hi=hi, feet=[f + np.array([0, dy, 0, 0]) for f in feet],
+                             pos=(x, zz), heading=h, speed=sp, hop=hop, side=tr.side, plan=tr.spec["plan"]))
+        return info
+
+    def camera(self, t, u, jump, z, lift=0.65, w_portrait=False):
+        name = cameras[self.cam]
+        size, ratio = CAMERAS[name]
+        if name == "Push in":
+            ratio = 0.45 + 0.17 * u
+        if w_portrait and size == "close":
+            ratio *= 0.8
+        depth = HERO_H * 1.26 / ratio
+        raised = max(0.0, lift - 1.1) if size != "close" else 0.0  # arm overhead: pull back and tilt up
+        depth *= 1 + 0.12 * raised
+        elev, theta, focus = {
+            "Tracking": (0.07, 0.36 + 0.09 * sin(2 * t), 0.50),
+            "Orbit": (0.20, 0.96 * sin(u * pi * 1.5 - 0.6), 0.50),
+            "Low angle": (-0.17, 0.46, 0.50),
+            "Close up": (0.04, 0.95 + 0.12 * sin(t * 2), 0.80),
+            "Wide": (0.14, 0.9 - 0.35 * u, 0.48),
+            "Vista": (0.34, -1.15 + 0.3 * u, 0.47),
+            "Drone": (0.46, 1.1 - 0.5 * u, 0.46),
+            "Chase": (0.2, pi - 0.28 + 0.1 * sin(t * 2), 0.52),
+            "Face close": (-0.02, 0.75 + 0.15 * sin(t * 1.5), 0.88),
+            "Push in": (0.08, 0.5 - 0.3 * u, 0.50),
+        }[name]
+        center = np.array([0.0, focus * HERO_H + jump + 0.5 * raised, z])
+        dist = depth + 0.05 * cos(t * 3.4)
+        eye = center + dist * np.array([sin(theta) * cos(elev), sin(elev), cos(theta) * cos(elev)])
         look = center - eye
         look /= np.linalg.norm(look)
         right = np.cross(look, [0, 1, 0])
         right /= np.linalg.norm(right)
         up = np.cross(right, look)
-        cam = np.array([*eye, *right, *up, *look, *np.ravel(self.sky), 1.26], dtype="f")
-        return cam, np.vstack([self.base, np.array(self.list, dtype="f")])
+        return np.array([*eye, *right, *up, *look, *np.ravel(self.sky), 1.26], dtype="f")

@@ -1,0 +1,85 @@
+{
+  "title": "Moonlit Duel",
+  "scenes": [
+    {
+      "world": "Moon Harbor",
+      "action": "Parry stance",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 5,
+      "line": "You came alone. Brave."
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Cross guard",
+      "camera": "Auto",
+      "voice": "af_aoede",
+      "hero": 9876,
+      "line": "Only fools bring crowds."
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Sword rush",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 5,
+      "line": "Then let the tide decide."
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Sidestep slash",
+      "camera": "Auto",
+      "voice": "af_aoede",
+      "hero": 9876,
+      "line": "Too slow, old friend."
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Spin strike",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 5,
+      "line": "[chuckle] Is that your best?"
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Overhead chop",
+      "camera": "Auto",
+      "voice": "af_aoede",
+      "hero": 9876,
+      "line": "No. This is."
+    },
+    {
+      "world": "Starfall Meadow",
+      "action": "Duck and weave",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 5,
+      "line": "Close one. You've improved."
+    },
+    {
+      "world": "Starfall Meadow",
+      "action": "Whirl dash",
+      "camera": "Auto",
+      "voice": "af_aoede",
+      "hero": 9876,
+      "line": "Practice. Every night, alone."
+    },
+    {
+      "world": "Starfall Meadow",
+      "action": "Beckon",
+      "camera": "Auto",
+      "voice": "am_santa",
+      "hero": 5,
+      "line": "Enough. Walk with me."
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "af_aoede",
+      "hero": 9876,
+      "line": "Together we sail at dawn."
+    }
+  ]
+}

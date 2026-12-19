@@ -1,0 +1,85 @@
+{
+  "title": "The Ember Gate",
+  "scenes": [
+    {
+      "world": "Ember Rift",
+      "action": "Scout",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "The gate glows. Stay close."
+    },
+    {
+      "world": "Ember Rift",
+      "action": "Sneak",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "I hear something breathing below."
+    },
+    {
+      "world": "Basalt Gorge",
+      "action": "Signal",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "Torches out. We cross now."
+    },
+    {
+      "world": "Basalt Gorge",
+      "action": "Dash",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "Run! The ground is cracking!"
+    },
+    {
+      "world": "Basalt Gorge",
+      "action": "Power leap",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "Jump! I will catch you!"
+    },
+    {
+      "world": "Ash Plains",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "[cough] Smoke everywhere. Keep moving!"
+    },
+    {
+      "world": "Ash Plains",
+      "action": "Overhead chop",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "Back, beast! This road's ours!"
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Spear thrust",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "Left flank open! Strike now!"
+    },
+    {
+      "world": "Obsidian Spire",
+      "action": "Victory pose",
+      "camera": "Auto",
+      "voice": "am_fenrir",
+      "hero": 41,
+      "line": "It falls. The gate opens."
+    },
+    {
+      "world": "Sunspire",
+      "action": "Torch wave",
+      "camera": "Auto",
+      "voice": "af_nova",
+      "hero": 1337,
+      "line": "[laugh] Daylight. We made it!"
+    }
+  ]
+}

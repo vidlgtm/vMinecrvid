@@ -53,7 +53,7 @@ const error = (s: Shot) => {
   return (
     !/[a-z]/i.test(text) ||
     /[^\x20-\x7e]|\[|\]/.test(text) ||
-    text.trim().split(/\s+/).length > 12 ||
+    text.trim().split(/\s+/).length > 6 ||
     s.line.length > 100
   );
 };
@@ -791,7 +791,7 @@ export default function Studio() {
                   <h3>1 · Build a story</h3>
                   <p>
                     Use Templates or add a scene, then drag clips to reorder.
-                    Write up to 12 English words per scene. Keep the hero number
+                    Write up to 6 English words per scene. Keep the hero number
                     and voice consistent for a recurring speaker.
                   </p>
                   <h3>2 · Check the framing</h3>
@@ -876,7 +876,7 @@ export default function Studio() {
                         show("");
                       }}
                     >
-                      Fix scene {invalid + 1}: use 1–12 English words and
+                      Fix scene {invalid + 1}: use 1–6 English words and
                       supported tags.
                     </button>
                   )}

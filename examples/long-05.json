@@ -1,0 +1,85 @@
+{
+  "title": "Cherry Heights Race",
+  "scenes": [
+    {
+      "world": "Cherry Heights",
+      "action": "Warm up",
+      "camera": "Auto",
+      "voice": "af_kore",
+      "hero": 88,
+      "line": "Three laps. Loser buys dinner."
+    },
+    {
+      "world": "Cherry Heights",
+      "action": "Point ahead",
+      "camera": "Auto",
+      "voice": "am_puck",
+      "hero": 2468,
+      "line": "Bold. You can't even vault."
+    },
+    {
+      "world": "Jade Terraces",
+      "action": "Sprint",
+      "camera": "Auto",
+      "voice": "af_kore",
+      "hero": 88,
+      "line": "Watch me fly past you!"
+    },
+    {
+      "world": "Jade Terraces",
+      "action": "Double hop",
+      "camera": "Auto",
+      "voice": "am_puck",
+      "hero": 2468,
+      "line": "[laugh] Steps are my specialty!"
+    },
+    {
+      "world": "Maple Hollow",
+      "action": "Dash",
+      "camera": "Auto",
+      "voice": "af_kore",
+      "hero": 88,
+      "line": "Shortcut through the orchard!"
+    },
+    {
+      "world": "Maple Hollow",
+      "action": "Duck and weave",
+      "camera": "Auto",
+      "voice": "am_puck",
+      "hero": 2468,
+      "line": "Branches! Where did those come from?"
+    },
+    {
+      "world": "Starfall Meadow",
+      "action": "Long jump",
+      "camera": "Auto",
+      "voice": "af_kore",
+      "hero": 88,
+      "line": "Gap ahead. Jump or lose!"
+    },
+    {
+      "world": "Starfall Meadow",
+      "action": "Power leap",
+      "camera": "Auto",
+      "voice": "am_puck",
+      "hero": 2468,
+      "line": "Jumping higher. Beat that!"
+    },
+    {
+      "world": "Cherry Heights",
+      "action": "Stumble recover",
+      "camera": "Auto",
+      "voice": "af_kore",
+      "hero": 88,
+      "line": "Whoa! Almost lost it."
+    },
+    {
+      "world": "Cherry Heights",
+      "action": "Triumphant leap",
+      "camera": "Auto",
+      "voice": "am_puck",
+      "hero": 2468,
+      "line": "Dinner is on you!"
+    }
+  ]
+}

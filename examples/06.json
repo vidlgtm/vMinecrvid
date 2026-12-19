@@ -1,0 +1,13 @@
+{
+  "title": "Midnight Signal",
+  "scenes": [
+    {
+      "world": "Moon Harbor",
+      "action": "Thunder slam",
+      "camera": "Low angle",
+      "voice": "af_kore",
+      "hero": 19,
+      "line": "Light the beacon! The fleet is coming!"
+    }
+  ]
+}

@@ -6,3 +6,6 @@ next-env.d.ts
 __pycache__/
 .venv/
 renders/
+*.part.mp4
+public/clips/*.wav
+movie.mp4

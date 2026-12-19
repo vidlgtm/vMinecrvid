@@ -1,0 +1,13 @@
+{
+  "title": "Petal Runner",
+  "scenes": [
+    {
+      "world": "Cherry Heights",
+      "action": "Scout",
+      "camera": "Close up",
+      "voice": "am_michael",
+      "hero": 2,
+      "line": "Catch me before the last petal falls!"
+    }
+  ]
+}

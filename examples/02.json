@@ -1,0 +1,13 @@
+{
+  "title": "Whiteout",
+  "scenes": [
+    {
+      "world": "Frost Peak",
+      "action": "Vault",
+      "camera": "Low angle",
+      "voice": "af_heart",
+      "hero": 8,
+      "line": "Hold on! The ice is breaking beneath us!"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Heart of Fire",
+  "scenes": [
+    {
+      "world": "Ember Rift",
+      "action": "Spin strike",
+      "camera": "Orbit",
+      "voice": "am_echo",
+      "hero": 4,
+      "line": "[chuckle] You call that a dragon?"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "The Sun Gate",
+  "scenes": [
+    {
+      "world": "Sunspire",
+      "action": "Sprint",
+      "camera": "Wide",
+      "voice": "af_nova",
+      "hero": 7,
+      "line": "[laugh] I knew we could beat the sun!"
+    }
+  ]
+}

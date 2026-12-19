@@ -1,0 +1,45 @@
+{
+  "title": "The Lost Citadel",
+  "scenes": [
+    {
+      "world": "Emerald Vale",
+      "action": "Sword rush",
+      "camera": "Tracking",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "The lost citadel. We finally found it!"
+    },
+    {
+      "world": "Frost Peak",
+      "action": "Vault",
+      "camera": "Low angle",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "The northern path is sealed!"
+    },
+    {
+      "world": "Ember Rift",
+      "action": "Spin strike",
+      "camera": "Orbit",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "Wait! That fire hides a passage."
+    },
+    {
+      "world": "Dune Ruins",
+      "action": "Power leap",
+      "camera": "Wide",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "Jump before the bridge collapses!"
+    },
+    {
+      "world": "Cherry Heights",
+      "action": "Scout",
+      "camera": "Close up",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "[chuckle] Welcome to the secret garden."
+    }
+  ]
+}

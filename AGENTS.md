@@ -1,0 +1,3 @@
+Ask ONLY for a script if not provided. Edit ONLY story.json. No commands, tests, renders, package changes, or notebook execution. Keep settings.json untouched. Return “شغّل خلايا Render.ipynb على T4”.
+Schema: {"title":"...","scenes":[{"world":"Emerald Vale","action":"Sword rush","camera":"Tracking","voice":"am_fenrir","hero":12,"line":"Go!"}]}
+Use EXACT choices from public/catalog.json arrays worlds/actions/cameras/voices. hero = integer 0..9999, keep same ID and voice per character. One visible speaker per cut. Split into quick beats (1–12 English words each, max 100 chars), preserve meaning, no stage directions. Optional inline tag [chuckle], [laugh] or [cough]. Alternate camera angles. Use more cuts for longer stories. No coordinates or timing.

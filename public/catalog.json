@@ -1,0 +1,149 @@
+{
+  "worlds": [
+    "Emerald Vale",
+    "Frost Peak",
+    "Ember Rift",
+    "Dune Ruins",
+    "Cherry Heights",
+    "Moon Harbor",
+    "Amber Wood",
+    "Crystal Isles",
+    "Storm Keep",
+    "Sunspire"
+  ],
+  "actions": [
+    "Sword rush",
+    "Vault",
+    "Spin strike",
+    "Power leap",
+    "Scout",
+    "Thunder slam",
+    "Dash",
+    "Cross guard",
+    "Signal",
+    "Sprint"
+  ],
+  "cameras": [
+    "Tracking",
+    "Orbit",
+    "Low angle",
+    "Close up",
+    "Wide"
+  ],
+  "voices": [
+    "am_fenrir",
+    "af_heart",
+    "am_echo",
+    "af_bella",
+    "am_michael",
+    "af_kore",
+    "am_liam",
+    "af_sarah",
+    "am_puck",
+    "af_nova",
+    "am_eric",
+    "af_jessica",
+    "am_onyx",
+    "af_sky",
+    "am_adam",
+    "af_alloy",
+    "am_santa",
+    "af_aoede",
+    "af_nicole",
+    "af_river"
+  ],
+  "titles": [
+    "The Lost Citadel",
+    "Whiteout",
+    "Heart of Fire",
+    "The Sand Key",
+    "Petal Runner",
+    "Midnight Signal",
+    "The Last Hunt",
+    "Shattered Skies",
+    "Thunder Watch",
+    "The Sun Gate"
+  ],
+  "shots": [
+    {
+      "world": "Emerald Vale",
+      "action": "Sword rush",
+      "camera": "Tracking",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "The lost citadel. We finally found it!"
+    },
+    {
+      "world": "Frost Peak",
+      "action": "Vault",
+      "camera": "Low angle",
+      "voice": "af_heart",
+      "hero": 8,
+      "line": "Hold on! The ice is breaking beneath us!"
+    },
+    {
+      "world": "Ember Rift",
+      "action": "Spin strike",
+      "camera": "Orbit",
+      "voice": "am_echo",
+      "hero": 4,
+      "line": "[chuckle] You call that a dragon?"
+    },
+    {
+      "world": "Dune Ruins",
+      "action": "Power leap",
+      "camera": "Wide",
+      "voice": "af_bella",
+      "hero": 17,
+      "line": "The key was buried here all along."
+    },
+    {
+      "world": "Cherry Heights",
+      "action": "Scout",
+      "camera": "Close up",
+      "voice": "am_michael",
+      "hero": 2,
+      "line": "Catch me before the last petal falls!"
+    },
+    {
+      "world": "Moon Harbor",
+      "action": "Thunder slam",
+      "camera": "Low angle",
+      "voice": "af_kore",
+      "hero": 19,
+      "line": "Light the beacon! The fleet is coming!"
+    },
+    {
+      "world": "Amber Wood",
+      "action": "Dash",
+      "camera": "Tracking",
+      "voice": "am_liam",
+      "hero": 5,
+      "line": "Stay quiet. Those tracks are fresh."
+    },
+    {
+      "world": "Crystal Isles",
+      "action": "Cross guard",
+      "camera": "Orbit",
+      "voice": "af_sarah",
+      "hero": 23,
+      "line": "One wrong step and we fall forever."
+    },
+    {
+      "world": "Storm Keep",
+      "action": "Signal",
+      "camera": "Close up",
+      "voice": "am_puck",
+      "hero": 14,
+      "line": "Shields up! Here comes the storm!"
+    },
+    {
+      "world": "Sunspire",
+      "action": "Sprint",
+      "camera": "Wide",
+      "voice": "af_nova",
+      "hero": 7,
+      "line": "[laugh] I knew we could beat the sun!"
+    }
+  ]
+}

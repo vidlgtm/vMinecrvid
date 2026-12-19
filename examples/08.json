@@ -1,0 +1,13 @@
+{
+  "title": "Shattered Skies",
+  "scenes": [
+    {
+      "world": "Crystal Isles",
+      "action": "Cross guard",
+      "camera": "Orbit",
+      "voice": "af_sarah",
+      "hero": 23,
+      "line": "One wrong step and we fall forever."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "The Sand Key",
+  "scenes": [
+    {
+      "world": "Dune Ruins",
+      "action": "Power leap",
+      "camera": "Wide",
+      "voice": "af_bella",
+      "hero": 17,
+      "line": "The key was buried here all along."
+    }
+  ]
+}

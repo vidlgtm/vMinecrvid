@@ -1,0 +1,13 @@
+{
+  "title": "Thunder Watch",
+  "scenes": [
+    {
+      "world": "Storm Keep",
+      "action": "Signal",
+      "camera": "Close up",
+      "voice": "am_puck",
+      "hero": 14,
+      "line": "Shields up! Here comes the storm!"
+    }
+  ]
+}

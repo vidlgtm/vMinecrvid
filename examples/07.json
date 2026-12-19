@@ -1,0 +1,13 @@
+{
+  "title": "The Last Hunt",
+  "scenes": [
+    {
+      "world": "Amber Wood",
+      "action": "Dash",
+      "camera": "Tracking",
+      "voice": "am_liam",
+      "hero": 5,
+      "line": "Stay quiet. Those tracks are fresh."
+    }
+  ]
+}

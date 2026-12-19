@@ -1,0 +1,13 @@
+{
+  "title": "The Lost Citadel",
+  "scenes": [
+    {
+      "world": "Emerald Vale",
+      "action": "Sword rush",
+      "camera": "Tracking",
+      "voice": "am_fenrir",
+      "hero": 12,
+      "line": "The lost citadel. We finally found it!"
+    }
+  ]
+}

@@ -465,7 +465,17 @@ export default function Studio() {
                       onClick={() => edit({ world: v })}
                       className={v === s.world ? "selected" : ""}
                     >
-                      <video src={clip(v)} muted playsInline preload="auto" />
+                      <video
+                        src={`/worlds/${cat.worlds.indexOf(v)}.mp4`}
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        onMouseEnter={(e) =>
+                          void e.currentTarget.play().catch(() => {})
+                        }
+                        onMouseLeave={(e) => e.currentTarget.pause()}
+                      />
                       {v === s.world && (
                         <i>
                           <Check size={11} strokeWidth={3} />

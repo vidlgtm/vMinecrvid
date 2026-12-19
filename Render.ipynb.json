@@ -22,6 +22,10 @@
       "metadata": {},
       "source": [
         "import subprocess as sp, os, tempfile, sys\n",
+        "import shutil\n",
+        "os.environ['HF_HUB_DISABLE_XET']='1'\n",
+        "for tool in ('git','nvidia-smi','nvcc','ffmpeg','ffprobe'):\n",
+        "    if not shutil.which(tool): raise RuntimeError('Missing Colab tool: '+tool)\n",
         "from pathlib import Path\n",
         "run=lambda *args:sp.run(args,check=True)\n",
         "assert 'T4' in sp.check_output(['nvidia-smi','--query-gpu=name','--format=csv,noheader'],text=True).splitlines()[0], 'Select a T4 GPU first'\n",
